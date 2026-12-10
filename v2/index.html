@@ -71,7 +71,7 @@
     .update-content.below .info { grid-column: 2; grid-row: 1; }
     .stage { display: inline-block; color: #004b95; white-space: nowrap; }
     .stage.unavailable { color: #4f5255; }
-    .stage-help { border: 0; background: none; color: #06c; padding: 0 .15rem; }
+    .stage-line { display: inline-flex; align-items: center; gap: .15rem; }
     .update-content.detail { display: inline-grid; grid-template-columns: auto auto; }
     .update-content.detail .stage-line { grid-column: 1 / -1; }
     .info { position: relative; display: inline-flex; align-items: center; }
@@ -180,8 +180,9 @@
     function statusHtml(device, detail = false) {
       const statusClass = device.status.toLowerCase().replace(/[^a-z]+/g, '-');
       const stage = stageFor(device);
-      const stageLabel = device.status === 'Updating' ? `<span class="stage-line"><span class="stage${stage ? '' : ' unavailable'}">${escapeHtml(stage || 'Stage unavailable')}</span>${stage ? `<span class="info"><button class="stage-help" type="button" data-info aria-label="About ${escapeHtml(stage)}" aria-expanded="false">ⓘ</button><span class="popover" hidden><strong>${escapeHtml(stage)}</strong><br>${escapeHtml(stageHelp[stage])}</span></span>` : ''}</span>` : '';
-      return `<span class="update-content${detail ? ' detail' : ''}"><span class="status ${statusClass}">${escapeHtml(device.status)}</span>${stageLabel}<span class="info"><button class="info-button" type="button" data-info aria-label="Show update status explanation for ${escapeHtml(device.id)}" aria-expanded="false">ⓘ</button><span class="popover" hidden><strong>${escapeHtml(device.status)}</strong><br>${escapeHtml(device.info)}</span></span></span>`;
+      const help = `<span class="info"><button class="info-button" type="button" data-info aria-label="Explain update status for ${escapeHtml(device.id)}" aria-expanded="false">ⓘ</button><span class="popover" role="note" hidden><strong>${escapeHtml(stage || device.status)}</strong>${stage ? `<p>${escapeHtml(stageHelp[stage])}</p>` : ''}<p><strong>Device report:</strong> ${escapeHtml(device.info)}</p></span></span>`;
+      const stageLabel = device.status === 'Updating' ? `<span class="stage-line"><span class="stage${stage ? '' : ' unavailable'}">${escapeHtml(stage || 'Stage unavailable')}</span>${help}</span>` : help;
+      return `<span class="update-content${detail ? ' detail' : ''}"><span class="status ${statusClass}">${escapeHtml(device.status)}</span>${stageLabel}</span>`;
     }
 
     function listHtml() {

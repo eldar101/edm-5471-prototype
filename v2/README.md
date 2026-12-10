@@ -7,6 +7,7 @@
 - Follow the [UX handoff PR #87](https://github.com/flightctl/design-docs/pull/87): keep Updating as the coarse status, use one current-stage label in the list and details, provide separate stage help, preserve the status explanation, and keep history in the existing Events tab. The prototype offers direct multi-stage selection, Stage unavailable, and a separate Firmware update filter. “Applying update” is the UI label; the API selector still calls the stage `Applying`.
 - Reflect the merged backend work: `Preparing` appears as Downloading; `ReadyToUpdate` stays Staged during a policy wait; `ApplyingUpdate` appears as Applying update; stable agent 1.5+ `Rebooting` appears as Rebooting; rollback reboot keeps Rolling back. Terminal rollback completion, failure, or explicit timeout ends the active stage and keeps the failure explanation under Out-of-date. Disconnection shows Unknown without an active stage. The CLI stage work is merged, though this prototype only shows the UI.
 - Show the Events tab's existing Warning, Normal, and All types choices. Event text here is sample copy, since the stage and outcome event stories are not merged.
+- Use one help control beside the current stage. Its popover explains the stage and shows the device's reported update message together, avoiding two adjacent help icons.
 
 ## Gaps to resolve before product implementation
 
